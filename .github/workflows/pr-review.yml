@@ -69,29 +69,3 @@ jobs:
           verbose: true
           fail_ci_if_error: true
           skip_validation: true
-
-  release_notes:
-    name: Generate Release Notes
-    needs: pytest
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
-      contents: read
-      statuses: write
-    steps:
-      - name: Checkout trusted base branch
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: Install dependencies
-        run: npm install @google/jules-sdk
-      - name: Run custom Jules review script
-        run: node .github/scripts/jules_main_notes.mjs
-        env:
-          JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
