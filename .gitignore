@@ -20,3 +20,4 @@ wheels/
 .pytest_cache/
 .ruff_cache/
 .hypothesis/
+notebooks/
