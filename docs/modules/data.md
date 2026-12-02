@@ -34,7 +34,8 @@ class SyntheticPriceProvider:
         prices = 100.0 * np.exp(
             np.cumsum(rng.normal(0.0003, 0.01, size=(len(dates), len(tickers))), axis=0)
         )
-        return pd.DataFrame(prices, index=dates, columns=tickers)
+        columns = pd.MultiIndex.from_product([["Close"], tickers])
+        return pd.DataFrame(prices, index=dates, columns=columns)
 
 
 provider = SyntheticPriceProvider()
@@ -43,6 +44,7 @@ assert isinstance(provider, DataProviderProtocol)
 universe = Universe(
     tickers=["SPY", "AGG"],
     metadata={"SPY": "core", "AGG": "defensive"},
+    fees={"SPY": 0.0009, "AGG": 0.0003},
 )
 universe.fetch_data(start="2023-01-02", end="2023-06-30", data_provider=provider)
 universe.anchor_history()

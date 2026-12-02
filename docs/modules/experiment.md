@@ -92,7 +92,7 @@ cpcv_result = engine.run_robustness_test(
 mrcv_result = engine.run_robustness_test(
     cv_type="randomised",
     walk_forward=WalkForward(train_size=252, test_size=63),
-    n_subsamples=5,
+    n_subsamples=4,
     asset_subset_size=3,
     random_state=42,
     return_result=True,

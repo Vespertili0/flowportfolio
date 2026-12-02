@@ -16,7 +16,7 @@
   <a href="https://codecov.io/gh/Vespertili0/flowportfolio"><img src="https://codecov.io/gh/Vespertili0/flowportfolio/branch/main/graph/badge.svg" alt="Codecov"></a>
   <a href="https://scikit-learn.org/"><img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white" alt="Scikit-Learn"></a>
   <a href="https://skfolio.org/"><img src="https://img.shields.io/badge/skfolio-0D9488?style=flat" alt="skfolio"></a>
-  <a href="https://mlflow.org/"><img src="https://img.shields.io/badge/MLflow-0194E2?style=flat&logo=mlflow&logoColor=white" alt="MLflow"></a>
+  <a href="https://www.prefect.io/"><img src="https://img.shields.io/badge/Prefect-070E10?style=flat&logo=prefect&logoColor=white" alt="Prefect"></a>
   <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" alt="Docker"></a>
 </p>
 

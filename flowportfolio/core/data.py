@@ -41,8 +41,9 @@ class DataProviderProtocol(Protocol):
         Returns
         -------
         pd.DataFrame
-            Price DataFrame indexed by timestamp, either single-level columns
-            or a ``MultiIndex`` containing a ``"Close"`` level.
+            Price DataFrame indexed by timestamp: a ``MultiIndex`` with
+            ``"Close"`` at level 0 for multi-ticker requests, or a
+            single-level ``"Close"`` / ticker-named column for a single ticker.
         """
         ...
 

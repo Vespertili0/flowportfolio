@@ -82,21 +82,6 @@ ENV PYTHONUNBUFFERED=1 \
 
 
 # ----------------------------------------------------------------
-# Stage: runtime
-# Minimal flowportfolio runtime image.
-# ----------------------------------------------------------------
-FROM runtime-base AS runtime
-
-COPY --from=builder --chown=root:root /app/.venv /app/.venv
-COPY --from=builder --chown=appuser:appgroup /app/flowportfolio /app/flowportfolio
-
-USER appuser
-
-# Default entrypoint verifying import
-CMD ["python", "-c", "import flowportfolio; print('flowportfolio', flowportfolio.__version__)"]
-
-
-# ----------------------------------------------------------------
 # Stage: orchestrator
 # Prefect worker runtime image (copies exclusively from orchestrator-builder).
 # ----------------------------------------------------------------
@@ -110,3 +95,18 @@ COPY --from=orchestrator-builder --chown=appuser:appgroup /app/flowportfolio /ap
 USER appuser
 
 CMD ["prefect", "worker", "start", "--pool", "default-work-pool"]
+
+
+# ----------------------------------------------------------------
+# Stage: runtime
+# Minimal flowportfolio runtime image (default build target).
+# ----------------------------------------------------------------
+FROM runtime-base AS runtime
+
+COPY --from=builder --chown=root:root /app/.venv /app/.venv
+COPY --from=builder --chown=appuser:appgroup /app/flowportfolio /app/flowportfolio
+
+USER appuser
+
+# Default entrypoint verifying import
+CMD ["python", "-c", "import flowportfolio; print('flowportfolio', flowportfolio.__version__)"]

@@ -34,6 +34,7 @@ universe = Universe(
         "AGG": "defensive",
         "GLD": "defensive",
     },
+    fees={"SPY": 0.0009, "QQQ": 0.0020, "AGG": 0.0003, "GLD": 0.0040},
 )
 
 # 1. Empirical prior with Ledoit-Wolf shrinkage and Bayes-Stein expected returns

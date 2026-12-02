@@ -4,7 +4,7 @@
 `PortfolioExperimentEngine` and turns out-of-sample trajectories into
 decision-ready diagnostics. It extracts standardised performance tables
 (`extract_metrics_dataframe()`), renders interactive Plotly figures
-(`get_plotly_figures()`, `generate_tearsheet()`, `generate_stress_report()`),
+(`get_plotly_figures()`, `generate_tearsheet()`, `plot_stress_impact()`),
 and exports Markdown summary artefacts (`to_markdown_artifact()`).
 
 When initialised with an `ExperimentResult`, `Reporter` automatically resolves
@@ -33,6 +33,7 @@ universe = Universe(
         "AGG": "defensive",
         "GLD": "defensive",
     },
+    fees={"SPY": 0.0009, "QQQ": 0.0020, "AGG": 0.0003, "GLD": 0.0040},
 )
 universe.fetch_data(start="2021-01-01", end="2025-12-31")
 universe.anchor_history()

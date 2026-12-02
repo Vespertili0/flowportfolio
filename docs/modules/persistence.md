@@ -34,6 +34,7 @@ universe = Universe(
         "AGG": "defensive",
         "GLD": "defensive",
     },
+    fees={"SPY": 0.0009, "QQQ": 0.0020, "AGG": 0.0003, "GLD": 0.0040},
 )
 universe.fetch_data(start="2021-01-01", end="2025-12-31")
 universe.anchor_history()
