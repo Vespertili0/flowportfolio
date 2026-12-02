@@ -1,3 +1,10 @@
+"""Git-Ops JSON snapshot persistence and allocation trajectory analysis.
+
+Provides [`PersistenceManager`][flowportfolio.persistence.PersistenceManager]
+for sandboxed atomic JSON export, snapshot loading, and historical allocation
+trajectory reconstruction.
+"""
+
 from __future__ import annotations
 
 import json
@@ -217,7 +224,7 @@ class PersistenceManager:
         ----------
         population : Population or ExperimentResult
             The benchmarked portfolio population or immutable
-            :class:`~flowportfolio.core.experiment.ExperimentResult`.
+            [`ExperimentResult`][flowportfolio.core.experiment.ExperimentResult].
         filepath : str
             Destination JSON file path.
         live_weights : dict[str, dict[str, float]] or None, optional
@@ -337,8 +344,9 @@ class PersistenceManager:
         Generates a structured collision-resistant filename using the current
         ISO week, UTC microsecond timestamp, and short random suffix (e.g.,
         ``rebalance_2026_W33_20260812_101500_123456_a1b2c3.json``) unless a
-        label is provided. Saves the snapshot using :meth:`save_snapshot` and
-        returns the absolute path.
+        label is provided. Saves the snapshot using
+        [`save_snapshot`][flowportfolio.persistence.PersistenceManager.save_snapshot]
+        and returns the absolute path.
 
         Raises
         ------

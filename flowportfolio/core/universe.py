@@ -1,9 +1,10 @@
 """Universe manager module.
 
-This module provides the :class:`Universe` class, which is the foundational
-data state manager for all flowportfolio components. It handles asset
-validation, historical price retrieval via ``yfinance``, and return
-computation via ``skfolio``'s canonical preprocessing pipeline.
+This module provides the [`Universe`][flowportfolio.core.universe.Universe]
+class, which is the foundational data state manager for all flowportfolio
+components. It handles asset validation, historical price retrieval via
+`yfinance`, and return computation via `skfolio`'s canonical preprocessing
+pipeline.
 """
 
 from __future__ import annotations
@@ -277,9 +278,10 @@ class Universe:
     def periods_per_year(self) -> int:
         """Number of return observations per calendar year.
 
-        Defaults to ``252`` before :meth:`fetch_data` is called, and is
-        validated as daily weekday exchange cadence (``252`` trading days per
-        year) afterwards.
+        Defaults to `252` before
+        [`fetch_data`][flowportfolio.core.universe.Universe.fetch_data] is
+        called, and is validated as daily weekday exchange cadence (`252`
+        trading days per year) afterwards.
 
         Returns
         -------
@@ -325,11 +327,12 @@ class Universe:
         Fetches adjusted close prices from the provided data provider for all
         tickers in the universe, validates daily weekday exchange calendar
         hygiene (252 trading days per year), and computes simple returns using
-        :func:`skfolio.preprocessing.prices_to_returns`. Both raw prices and
+        `skfolio.preprocessing.prices_to_returns`. Both raw prices and
         returns are stored internally.
 
-        Assets with shorter listing histories will have leading ``NaN``
-        values in the returns DataFrame. Call :meth:`anchor_history`
+        Assets with shorter listing histories will have leading `NaN`
+        values in the returns DataFrame. Call
+        [`anchor_history`][flowportfolio.core.universe.Universe.anchor_history]
         afterwards to remove those NaNs and align all assets to a common
         start date.
 

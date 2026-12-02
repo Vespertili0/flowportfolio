@@ -35,6 +35,10 @@ dev = [
     "pytest-cov",
     "ruff",
 ]
+docs = [
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.25",
+]
 [dependency-groups]
 dev = [
     "hypothesis>=6.100.0",

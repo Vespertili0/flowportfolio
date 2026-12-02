@@ -1,3 +1,11 @@
+"""Optimisation wrappers and sequential weight-chaining utilities.
+
+Provides [`SkfolioGridSearchCV`][flowportfolio.core.optimisation.SkfolioGridSearchCV]
+and [`set_previous_weights_chain`][flowportfolio.core.optimisation.set_previous_weights_chain]
+to bridge scikit-learn hyperparameter search with `skfolio`'s portfolio
+optimisation and walk-forward cross-validation APIs.
+"""
+
 from __future__ import annotations
 
 import math
@@ -456,6 +464,24 @@ class SkfolioGridSearchCV(BaseOptimization, GridSearchCV):
         return w_arr, getattr(inner, "feature_names_in_", None)
 
     def fit(self, X: Any, y: Any = None, **fit_params: Any) -> SkfolioGridSearchCV:
+        """Run grid search and refit the best portfolio optimisation estimator.
+
+        Parameters
+        ----------
+        X : array-like or pd.DataFrame
+            Asset returns matrix of shape ``(n_observations, n_assets)``.
+        y : array-like or None, optional
+            Ignored; present for scikit-learn API compatibility.
+        **fit_params : Any
+            Additional keyword arguments forwarded to the inner estimator's
+            ``fit`` method.
+
+        Returns
+        -------
+        SkfolioGridSearchCV
+            The fitted search estimator exposing ``weights_`` and
+            ``best_estimator_``.
+        """
         for stale_attr in (
             "_fitted_risk_free_rate_",
             "_resolved_portfolio_params_",
@@ -593,6 +619,19 @@ class SkfolioGridSearchCV(BaseOptimization, GridSearchCV):
         return self
 
     def predict(self, X: Any) -> Any:
+        """Predict an out-of-sample portfolio using the fitted ``weights_``.
+
+        Parameters
+        ----------
+        X : array-like or pd.DataFrame
+            Out-of-sample asset returns of shape ``(n_observations, n_assets)``.
+
+        Returns
+        -------
+        Portfolio or MultiPeriodPortfolio
+            Evaluated ``skfolio`` portfolio incorporating resolved
+            ``portfolio_params``, management fees, and transaction costs.
+        """
         resolved_params = getattr(
             self, "_resolved_portfolio_params_", self.portfolio_params
         )

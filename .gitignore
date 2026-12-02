@@ -21,3 +21,6 @@ wheels/
 .ruff_cache/
 .hypothesis/
 notebooks/
+
+# Documentation build output
+site/

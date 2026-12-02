@@ -1,12 +1,12 @@
 """Portfolio delta engine module.
 
-This module provides the :class:`PortfolioDeltaEngine` class, which bridges
-the gap between an optimised target allocation (from the
-``PortfolioExperimentEngine``) and a user's actual physical holdings. It
-produces decision-ready trade analysis by quantifying the net risk/return
-benefit of executing a portfolio rebalance versus holding current positions,
-factoring in group drift, Total Expense Ratio (TER), slippage, and brokerage
-friction.
+This module provides the [`PortfolioDeltaEngine`][flowportfolio.delta.PortfolioDeltaEngine]
+class, which bridges the gap between an optimised target allocation (from the
+[`PortfolioExperimentEngine`][flowportfolio.core.experiment.PortfolioExperimentEngine])
+and a user's actual physical holdings. It produces decision-ready trade analysis
+by quantifying the net risk/return benefit of executing a portfolio rebalance
+versus holding current positions, factoring in group drift, Total Expense Ratio
+(TER), slippage, and brokerage friction.
 """
 
 from __future__ import annotations

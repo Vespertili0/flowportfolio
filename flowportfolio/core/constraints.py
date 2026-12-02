@@ -1,8 +1,8 @@
 """Constraint builder module.
 
-This module provides the :class:`ConstraintBuilder` class, which offers a fluent
-API for generating ``skfolio``-compatible linear constraints based on the
-asset universe structure.
+This module provides the [`ConstraintBuilder`][flowportfolio.core.constraints.ConstraintBuilder]
+class, which offers a fluent API for generating `skfolio`-compatible linear
+constraints based on the asset universe structure.
 """
 
 from __future__ import annotations
@@ -113,31 +113,37 @@ class ConstraintSpec:
 class ConstraintBuilder:
     """Fluent builder for generating skfolio linear constraints.
 
-    Generates strings compatible with ``skfolio``'s ``linear_constraints``
-    parser by leveraging the group metadata defined in the :class:`Universe`.
+    Generates strings compatible with `skfolio`'s `linear_constraints`
+    parser by leveraging the group metadata defined in the
+    [`Universe`][flowportfolio.core.universe.Universe].
 
     Parameters
     ----------
     universe : UniverseProtocol
-        The asset universe satisfying :class:`~flowportfolio.core.protocols.UniverseProtocol`
+        The asset universe satisfying
+        [`UniverseProtocol`][flowportfolio.core.protocols.UniverseProtocol]
         from which group metadata and ticker lists are drawn.
     holding_period : float | None, optional
         Expected holding horizon expressed in return periods matching
-        ``universe.returns`` (e.g. ``21`` for monthly rebalancing on daily
-        returns, ``63`` for quarterly rebalancing). When provided, proportional
-        transaction costs in :meth:`transaction_costs` are divided by
-        ``holding_period``. When ``None`` (default), costs remain unamortized
-        in :class:`ConstraintSpec` so :class:`PortfolioExperimentEngine` can
-        reconcile them automatically to the outer evaluation ``test_size``.
+        `universe.returns` (e.g. `21` for monthly rebalancing on daily
+        returns, `63` for quarterly rebalancing). When provided, proportional
+        transaction costs in
+        [`transaction_costs`][flowportfolio.core.constraints.ConstraintBuilder.transaction_costs]
+        are divided by `holding_period`. When `None` (default), costs remain
+        unamortized in
+        [`ConstraintSpec`][flowportfolio.core.constraints.ConstraintSpec] so
+        [`PortfolioExperimentEngine`][flowportfolio.core.experiment.PortfolioExperimentEngine]
+        can reconcile them automatically to the outer evaluation `test_size`.
 
     Raises
     ------
     TypeError
-        If the ``universe`` argument does not implement :class:`UniverseProtocol`,
-        if its ``metadata`` is not a dict or ``tickers`` is not a list, or if
-        ``holding_period`` is not numeric.
+        If the `universe` argument does not implement
+        [`UniverseProtocol`][flowportfolio.core.protocols.UniverseProtocol],
+        if its `metadata` is not a dict or `tickers` is not a list, or if
+        `holding_period` is not numeric.
     ValueError
-        If ``holding_period`` is not strictly positive and finite.
+        If `holding_period` is not strictly positive and finite.
     """
 
     def __init__(
@@ -487,7 +493,8 @@ class ConstraintBuilder:
         Resets the builder to its initial empty state (preserving the configured
         default ``holding_period``), ready for a new constraint-building chain.
         This is the only way to discard previously accumulated constraints;
-        :meth:`build` is idempotent and does not clear internal state.
+        [`build`][flowportfolio.core.constraints.ConstraintBuilder.build] is
+        idempotent and does not clear internal state.
 
         Returns
         -------

@@ -1,8 +1,9 @@
 """Benchmarking harness module.
 
-This module provides the :class:`PortfolioExperimentEngine`, which automates
-hyperparameter tuning and walk-forward cross-validation simulation across
-multiple investment strategies using ``skfolio``.
+This module provides the
+[`PortfolioExperimentEngine`][flowportfolio.core.experiment.PortfolioExperimentEngine],
+which automates hyperparameter tuning and walk-forward cross-validation
+simulation across multiple investment strategies using `skfolio`.
 """
 
 from __future__ import annotations
@@ -98,6 +99,21 @@ def _online_safe_refit(cv_results: dict[str, Any]) -> int:
 
 
 class StrategyConfig(TypedDict):
+    """Configuration dictionary for a strategy registered with `PortfolioExperimentEngine`.
+
+    Attributes
+    ----------
+    estimator : BaseEstimator
+        The `skfolio` estimator or `sklearn.pipeline.Pipeline` to evaluate.
+    grid : dict[str, Any]
+        Hyperparameter search grid (empty dict disables inner grid search).
+    holding_period : float | None
+        Optional explicit holding period in return periods for amortising
+        proportional transaction costs.
+    tc_from_spec : bool
+        Whether transaction costs originated from a `ConstraintSpec`.
+    """
+
     estimator: BaseEstimator
     grid: dict[str, Any]
     holding_period: float | None
@@ -272,8 +288,8 @@ def _build_entry_rebalancing_params(
     Inspects both the base estimator chain and any friction parameters
     (``max_turnover``, ``transaction_costs``) swept in ``param_grid``. When
     ``include_refit_overrides=True``, also populates ``refit_param_overrides``
-    so :class:`SkfolioGridSearchCV` preserves Fold-0 neutralisation after
-    applying ``best_params_``.
+    so [`SkfolioGridSearchCV`][flowportfolio.core.optimisation.SkfolioGridSearchCV]
+    preserves Fold-0 neutralisation after applying ``best_params_``.
     """
     est_neutral: dict[str, Any] = {}
     if hasattr(est, "steps") and est.steps:
@@ -463,7 +479,8 @@ class PortfolioExperimentEngine:
     Raises
     ------
     TypeError
-        If ``universe`` is not a :class:`Universe` instance.
+        If `universe` does not implement
+        [`UniverseProtocol`][flowportfolio.core.protocols.UniverseProtocol].
     """
 
     def __init__(
@@ -488,7 +505,7 @@ class PortfolioExperimentEngine:
 
     @property
     def last_result(self) -> ExperimentResult | None:
-        """Immutable :class:`ExperimentResult` from the most recent evaluation run."""
+        """Immutable [`ExperimentResult`][flowportfolio.core.experiment.ExperimentResult] from the most recent evaluation run."""
         return self._last_result
 
     def add_strategy(
@@ -734,19 +751,21 @@ class PortfolioExperimentEngine:
             hyperparameter search. If None, derived dynamically from the outer
             training parameters.
         return_result : bool, default False
-            If ``True``, return an immutable :class:`ExperimentResult` containing
-            both the OOS ``Population`` and ``live_weights``. If ``False``,
-            return ``Population`` directly (while also recording the result on
-            :attr:`last_result`).
+            If `True`, return an immutable
+            [`ExperimentResult`][flowportfolio.core.experiment.ExperimentResult]
+            containing both the OOS `Population` and `live_weights`. If `False`,
+            return `Population` directly (while also recording the result on
+            [`last_result`][flowportfolio.core.experiment.PortfolioExperimentEngine.last_result]).
         **cv_kwargs
             Additional keyword arguments forwarded to the underlying
-            cross-validator constructor (e.g., ``train_size``, ``test_size``).
+            cross-validator constructor (e.g., `train_size`, `test_size`).
 
         Returns
         -------
         Population or ExperimentResult
             The combined out-of-sample portfolio population (or immutable
-            :class:`ExperimentResult` when ``return_result=True``).
+            [`ExperimentResult`][flowportfolio.core.experiment.ExperimentResult]
+            when `return_result=True`).
 
         Raises
         ------
@@ -1203,8 +1222,9 @@ class PortfolioExperimentEngine:
             If None, defaults to the train_size or warmup_size specified in
             cv_kwargs, or 252.
         return_result : bool, default False
-            If ``True``, return an immutable :class:`ExperimentResult` pairing
-            the OOS ``Population`` with ``live_weights``.
+            If `True`, return an immutable
+            [`ExperimentResult`][flowportfolio.core.experiment.ExperimentResult]
+            pairing the OOS `Population` with `live_weights`.
         **cv_kwargs
             Additional keyword arguments forwarded to online hyperparameter
             search or online prediction parameters.
@@ -1212,8 +1232,9 @@ class PortfolioExperimentEngine:
         Returns
         -------
         skfolio.Population or ExperimentResult
-            A Population object (or :class:`ExperimentResult` when
-            ``return_result=True``) containing one MultiPeriodPortfolio per
+            A Population object (or
+            [`ExperimentResult`][flowportfolio.core.experiment.ExperimentResult]
+            when `return_result=True`) containing one MultiPeriodPortfolio per
             registered strategy, each tagged with the strategy name.
 
         Raises
