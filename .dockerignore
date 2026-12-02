@@ -29,8 +29,10 @@ build/
 .coverage
 htmlcov/
 
-# Tests (not needed at runtime)
+# Tests & docs (not needed at runtime)
 tests/
+docs/
+site/
 
 # Local runtime data and credentials
 .env
