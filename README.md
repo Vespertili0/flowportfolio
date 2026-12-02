@@ -1,12 +1,28 @@
-# flowportfolio
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
+    <img alt="flowportfolio — Constrain. Optimise. Rebalance." src="assets/logo.png" width="540">
+  </picture>
+</p>
 
-![Python](https://img.shields.io/badge/python-3.11%2B-blue)
-![Licence](https://img.shields.io/badge/licence-MIT-green)
-[![Tests](https://github.com/Vespertili0/flowportfolio/actions/workflows/feature-dev.yml/badge.svg)](https://github.com/Vespertili0/flowportfolio/actions)
-[![codecov](https://codecov.io/gh/Vespertili0/flowportfolio/branch/main/graph/badge.svg)](https://codecov.io/gh/Vespertili0/flowportfolio)
-[![ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
+<p align="center">
+  <a href="https://github.com/pre-commit/pre-commit"><img src="https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white" alt="pre-commit"></a>
+  <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff"></a>
+  <a href="https://github.com/Vespertili0/flowportfolio/releases"><img src="https://img.shields.io/github/v/release/Vespertili0/flowportfolio?color=orange" alt="Latest Release"></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.11%2B-blue" alt="Python Version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-green" alt="Licence"></a>
+  <a href="https://github.com/Vespertili0/flowportfolio/actions/workflows/pr-review.yml"><img src="https://github.com/Vespertili0/flowportfolio/actions/workflows/pr-review.yml/badge.svg?branch=main" alt="Tests"></a>
+  <a href="https://codecov.io/gh/Vespertili0/flowportfolio"><img src="https://codecov.io/gh/Vespertili0/flowportfolio/branch/main/graph/badge.svg" alt="Codecov"></a>
+  <a href="https://scikit-learn.org/"><img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white" alt="Scikit-Learn"></a>
+  <a href="https://skfolio.org/"><img src="https://img.shields.io/badge/skfolio-0D9488?style=flat" alt="skfolio"></a>
+  <a href="https://www.prefect.io/"><img src="https://img.shields.io/badge/Prefect-070E10?style=flat&logo=prefect&logoColor=white" alt="Prefect"></a>
+  <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" alt="Docker"></a>
+</p>
 
-A fluent portfolio experimentation API built on top of [skfolio](https://skfolio.org/).
+<p align="center">
+  <em>A fluent portfolio experimentation API built on top of <a href="https://skfolio.org/">skfolio</a>.</em>
+</p>
 
 `flowportfolio` abstracts away the boilerplate of `skfolio` (ticker validation, data alignment, constraint generation, hyperparameter tuning, tearsheet reporting, and physical portfolio rebalancing) into a concise, chainable API designed for rapid strategy research with real-world universes, such as ETFs.
 

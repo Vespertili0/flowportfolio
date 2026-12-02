@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 403" width="1250" height="403" role="img" aria-labelledby="flowportfolio-title flowportfolio-desc">
+  <title id="flowportfolio-title">flowportfolio — Constrain. Optimise. Rebalance.</title>
+  <desc id="flowportfolio-desc">Three stepped allocation bars in deep navy, teal, and sky cyan connected by a deep navy efficient-frontier curve beside the flowportfolio wordmark and tagline.</desc>
+  <defs>
+    <mask id="frontier-cut-light">
+      <rect width="1250" height="403" fill="#ffffff"/>
+      <path d="M 82,316 C 145,240 235,176 347,128" fill="none" stroke="#000000" stroke-width="25" stroke-linecap="butt"/>
+    </mask>
+    <clipPath id="icon-clip-light">
+      <rect x="88" y="40" width="253" height="320"/>
+    </clipPath>
+  </defs>
+
+  <g mask="url(#frontier-cut-light)">
+    <rect x="88" y="163" width="77" height="190" fill="#0E1A34"/>
+    <rect x="176" y="100" width="77" height="185" fill="#19908A"/>
+    <rect x="264" y="49" width="77" height="179" fill="#46BBF0"/>
+  </g>
+
+  <path d="M 82,316 C 145,240 235,176 347,128"
+        fill="none"
+        stroke="#0E1A34"
+        stroke-width="12"
+        stroke-linecap="butt"
+        clip-path="url(#icon-clip-light)"/>
+
+  <text x="385" y="220"
+        font-family="'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="122"
+        letter-spacing="-1.5"
+        fill="#0E1A34">
+    <tspan font-weight="700">flow</tspan><tspan font-weight="300">portfolio</tspan>
+  </text>
+
+  <text x="389" y="308"
+        font-family="'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="47"
+        font-weight="400"
+        letter-spacing="0.4"
+        fill="#475569">Constrain. Optimise. Rebalance.</text>
+</svg>

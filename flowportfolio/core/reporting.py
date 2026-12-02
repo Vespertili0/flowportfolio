@@ -1,8 +1,8 @@
 """Degradation reporting module.
 
-This module provides the :class:`Reporter` class, which standardises visual
-dominance reporting for candidate strategies using ``skfolio``'s built-in
-plotting capabilities.
+This module provides the [`Reporter`][flowportfolio.core.reporting.Reporter]
+class, which standardises visual dominance reporting for candidate strategies
+using `skfolio`'s built-in plotting capabilities.
 """
 
 from __future__ import annotations
@@ -83,27 +83,29 @@ def _finite_cvar_ratio(p: object) -> float | None:
 class Reporter:
     """Visual tearsheet generator for evaluated strategies.
 
-    Consumes a :class:`Population` or :class:`ExperimentResult` of portfolios
-    (typically output by
-    :meth:`flowportfolio.core.experiment.PortfolioExperimentEngine.run_robustness_test`)
+    Consumes a `skfolio.Population` or
+    [`ExperimentResult`][flowportfolio.core.experiment.ExperimentResult] of
+    portfolios (typically output by
+    [`PortfolioExperimentEngine.run_robustness_test`][flowportfolio.core.experiment.PortfolioExperimentEngine.run_robustness_test])
     and generates a standardised three-panel visual tearsheet comparing them
     against a baseline.
 
     Parameters
     ----------
     population : Population or ExperimentResult
-        The population of portfolios (or immutable :class:`ExperimentResult`) to
-        analyse.
+        The population of portfolios (or immutable
+        [`ExperimentResult`][flowportfolio.core.experiment.ExperimentResult])
+        to analyse.
     live_weights : dict[str, dict[str, float]] or None, optional
         Optional explicit mapping of strategy tag to live terminal weights.
-        Takes precedence over ``ExperimentResult.live_weights`` and historical
+        Takes precedence over `ExperimentResult.live_weights` and historical
         Fold-N OOS weights.
 
     Raises
     ------
     TypeError
-        If ``population`` is not a ``skfolio.Population`` or
-        ``ExperimentResult``, or if ``live_weights`` is not a dict or None.
+        If `population` is not a `skfolio.Population` or
+        `ExperimentResult`, or if `live_weights` is not a dict or None.
     """
 
     def __init__(

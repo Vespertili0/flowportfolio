@@ -1,3 +1,10 @@
+"""Strategy assembly and leak-proof pipeline construction.
+
+Provides [`StrategyBuilder`][flowportfolio.strategies.StrategyBuilder] for
+composing feasibility-guarded pre-selection pipelines, fallback optimiser
+chains, and Nested Clusters Optimisation (NCO) ensembles.
+"""
+
 from __future__ import annotations
 
 import logging

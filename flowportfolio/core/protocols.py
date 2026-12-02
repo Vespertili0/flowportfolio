@@ -1,17 +1,18 @@
 """Structural protocol abstractions for flowportfolio.
 
-This module defines :class:`UniverseProtocol`, a lightweight
-``typing.Protocol`` that captures the minimal structural interface
-required by constraint compilers. Any object exposing ``tickers``
-and ``metadata`` properties satisfies this protocol, allowing
+This module defines [`UniverseProtocol`][flowportfolio.core.protocols.UniverseProtocol],
+a lightweight `typing.Protocol` that captures the minimal structural interface
+required by constraint compilers. Any object exposing `tickers`
+and `metadata` properties satisfies this protocol, allowing
 lightweight mocks and alternative data containers to be used
-in place of the full :class:`~flowportfolio.core.universe.Universe`
+in place of the full [`Universe`][flowportfolio.core.universe.Universe]
 class without incurring its heavy third-party dependencies.
 
-Because ``isinstance`` checks against a ``@runtime_checkable`` protocol
-invoke property getters (and ``Universe.returns`` raises before
-``fetch_data()`` is called), :func:`is_universe_protocol` is provided as a
-non-evaluating structural validator.
+Because `isinstance` checks against a `@runtime_checkable` protocol
+invoke property getters (and `Universe.returns` raises before
+`fetch_data()` is called),
+[`is_universe_protocol`][flowportfolio.core.protocols.is_universe_protocol]
+is provided as a non-evaluating structural validator.
 """
 
 from __future__ import annotations
