@@ -540,6 +540,33 @@ def test_run_online_evaluation_streaming_partial_fit_matches_continuous_oracle()
     np.testing.assert_allclose(actual_w, oracle.weights_, rtol=0, atol=1e-12)
 
 
+def test_run_online_evaluation_non_divisible_burn_in_matches_continuous_oracle() -> (
+    None
+):
+    """Streaming partial_fit must retain all burn-in observations when burn_in_size is not divisible by inner_test."""
+    u = _make_universe(n_obs=165, tickers=["A", "B", "C"], seed=11)
+    returns = u.returns
+
+    def _make_ew_opt() -> MeanRisk:
+        return MeanRisk(
+            prior_estimator=EmpiricalPrior(
+                mu_estimator=EWMu(half_life=40),
+                covariance_estimator=EWCovariance(half_life=40),
+            ),
+            l2_coef=0.0,
+        )
+
+    eng = PortfolioExperimentEngine(u, n_jobs=1)
+    eng.add_strategy("EW", _make_ew_opt(), {"l2_coef": [0.0]})
+    eng.run_online_evaluation(burn_in_size=105, test_size=20)
+
+    oracle = _make_ew_opt()
+    oracle.partial_fit(returns)
+
+    actual_w = np.array([eng.latest_weights["EW"][c] for c in ["A", "B", "C"]])
+    np.testing.assert_allclose(actual_w, oracle.weights_, rtol=0, atol=1e-12)
+
+
 def test_experiment_result_immutable_live_weights_survive_population_rewrap(
     stub_universe: Universe,
 ) -> None:
@@ -1366,3 +1393,36 @@ def test_online_evaluation_sweeping_friction_neutralizes_fold0() -> None:
     assert len(mpp.portfolios) >= 2
     assert float(mpp.portfolios[0].total_cost) == pytest.approx(0.0, abs=1e-12)
     assert float(mpp.portfolios[1].transaction_costs) in (0.005, 0.01)
+
+
+def test_online_evaluation_custom_single_step_pipeline_prefix(
+    stub_universe: Universe,
+) -> None:
+    """Single-step Pipeline unwrapping must derive the parameter prefix from the step's actual name."""
+    from sklearn.pipeline import Pipeline
+
+    est = MeanRisk(
+        prior_estimator=EmpiricalPrior(
+            mu_estimator=EWMu(half_life=15),
+            covariance_estimator=EWCovariance(half_life=15),
+        )
+    )
+    pipe = Pipeline([("opt", est)])
+    eng = PortfolioExperimentEngine(stub_universe, n_jobs=1)
+    eng.add_strategy("CustomStepName", pipe, {"opt__l2_coef": [0.0, 0.01]})
+
+    pop = eng.run_online_evaluation(burn_in_size=60, test_size=20)
+    assert len(pop) >= 1
+    assert "CustomStepName" in eng.latest_weights
+
+
+def test_experiment_result_public_exports() -> None:
+    """ExperimentResult must be re-exported from both flowportfolio and flowportfolio.core."""
+    import flowportfolio
+    import flowportfolio.core
+    from flowportfolio.core.experiment import ExperimentResult
+
+    assert "ExperimentResult" in flowportfolio.__all__
+    assert "ExperimentResult" in flowportfolio.core.__all__
+    assert flowportfolio.ExperimentResult is ExperimentResult
+    assert flowportfolio.core.ExperimentResult is ExperimentResult

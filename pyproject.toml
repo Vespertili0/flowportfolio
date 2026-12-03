@@ -54,3 +54,12 @@ dev = [
 
 [tool.mypy]
 ignore_missing_imports = true
+
+[tool.deptry]
+pep621_dev_dependency_groups = ["dev", "docs", "orchestrator"]
+
+[tool.deptry.package_module_name_map]
+scikit-learn = "sklearn"
+
+[tool.deptry.per_rule_ignores]
+DEP002 = ["tabulate"]

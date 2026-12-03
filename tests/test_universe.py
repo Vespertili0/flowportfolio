@@ -583,6 +583,30 @@ def test_yfinance_provider_retries_transient_empty_nan_and_network_errors(
     assert sleeps == []
 
 
+def test_yfinance_provider_flat_dataframe_with_all_nan_volume_succeeds() -> None:
+    """Flat single-ticker DataFrames with valid Close and all-NaN Volume must not fail validation."""
+    from flowportfolio.core.data import YFinanceProvider
+
+    dates = pd.bdate_range("2026-01-05", periods=5)
+    flat_df = pd.DataFrame(
+        {
+            "Open": [100.0, 101.0, 102.0, 103.0, 104.0],
+            "High": [101.0, 102.0, 103.0, 104.0, 105.0],
+            "Low": [99.0, 100.0, 101.0, 102.0, 103.0],
+            "Close": [100.5, 101.5, 102.5, 103.5, 104.5],
+            "Volume": [np.nan] * 5,
+        },
+        index=dates,
+    )
+
+    provider = YFinanceProvider()
+    with patch("yfinance.download", return_value=flat_df) as mock_dl:
+        out = provider.fetch(["^GSPC"])
+        assert len(out) == 5
+        assert mock_dl.call_count == 1
+        pd.testing.assert_frame_equal(out, flat_df)
+
+
 # ---------------------------------------------------------------------------
 # 7. O4_PRICE_HYGIENE (Cycle 1: delisting, price validity & index ordering)
 # ---------------------------------------------------------------------------

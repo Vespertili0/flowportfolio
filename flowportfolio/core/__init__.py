@@ -5,7 +5,7 @@ flowportfolio modules.
 """
 
 from flowportfolio.core.constraints import ConstraintBuilder, ConstraintSpec
-from flowportfolio.core.experiment import PortfolioExperimentEngine
+from flowportfolio.core.experiment import ExperimentResult, PortfolioExperimentEngine
 from flowportfolio.core.protocols import UniverseProtocol, is_universe_protocol
 from flowportfolio.core.reporting import Reporter
 from flowportfolio.core.universe import DataFetchError, Universe
@@ -15,6 +15,7 @@ __all__ = [
     "ConstraintSpec",
     "DataFetchError",
     "DataProviderProtocol",
+    "ExperimentResult",
     "PortfolioExperimentEngine",
     "Reporter",
     "Universe",

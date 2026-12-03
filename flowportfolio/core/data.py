@@ -124,12 +124,14 @@ class YFinanceProvider:
 
                 # Validate the price slice only, so missing Volume/Open/High/Low data
                 # (e.g. for indices) does not abort an otherwise valid download.
-                target_slice = (
-                    candidate["Close"]
-                    if isinstance(candidate.columns, pd.MultiIndex)
-                    and "Close" in candidate.columns.get_level_values(0)
-                    else candidate
-                )
+                if isinstance(
+                    candidate.columns, pd.MultiIndex
+                ) and "Close" in candidate.columns.get_level_values(0):
+                    target_slice = candidate["Close"]
+                elif "Close" in candidate.columns:
+                    target_slice = candidate[["Close"]]
+                else:
+                    target_slice = candidate
                 if target_slice.isna().all().any():
                     raise _TransientEmptyDownloadError(
                         "yfinance returned all-NaN columns for one or more tickers."

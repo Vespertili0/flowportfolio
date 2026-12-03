@@ -90,7 +90,7 @@ FROM runtime-base AS orchestrator
 ENV PREFECT_HOME="/tmp/.prefect"
 
 COPY --from=orchestrator-builder --chown=root:root /app/.venv /app/.venv
-COPY --from=orchestrator-builder --chown=appuser:appgroup /app/flowportfolio /app/flowportfolio
+COPY --from=orchestrator-builder --chown=root:root /app/flowportfolio /app/flowportfolio
 
 USER appuser
 
@@ -104,7 +104,7 @@ CMD ["prefect", "worker", "start", "--pool", "default-work-pool"]
 FROM runtime-base AS runtime
 
 COPY --from=builder --chown=root:root /app/.venv /app/.venv
-COPY --from=builder --chown=appuser:appgroup /app/flowportfolio /app/flowportfolio
+COPY --from=builder --chown=root:root /app/flowportfolio /app/flowportfolio
 
 USER appuser
 

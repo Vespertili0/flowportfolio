@@ -66,10 +66,8 @@ def is_universe_protocol(obj: object) -> bool:
         if not hasattr(obj, attr):
             return False
     # Check descriptor on class or instance dict without triggering Universe.returns ValueError
-    has_returns = (
-        hasattr(type(obj), "returns")
-        or "returns" in getattr(obj, "__dict__", {})
-        or hasattr(obj, "_returns")
+    has_returns = hasattr(type(obj), "returns") or "returns" in getattr(
+        obj, "__dict__", {}
     )
     has_ppy = (
         hasattr(type(obj), "periods_per_year")

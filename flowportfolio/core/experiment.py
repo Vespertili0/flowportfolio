@@ -1290,7 +1290,6 @@ class PortfolioExperimentEngine:
         )
 
         burn_in_returns = returns.iloc[:burn_in_rows]
-        post_burn_in_returns = returns.iloc[burn_in_rows:]
 
         purged = int(cv_kwargs.get("purged_size", 0))
         if (
@@ -1322,9 +1321,10 @@ class PortfolioExperimentEngine:
                         f"Strategy '{name}' contains pipeline pre-selection steps, which "
                         "are not supported by skfolio online_predict/OnlineGridSearch."
                     )
-                est = est.steps[-1][1]
+                step_name, est = est.steps[-1]
+                step_prefix = f"{step_name}__"
                 grid = {
-                    (k.split("__", 1)[1] if k.startswith("optimizer__") else k): v
+                    (k.split("__", 1)[1] if k.startswith(step_prefix) else k): v
                     for k, v in grid.items()
                 }
 
@@ -1389,15 +1389,14 @@ class PortfolioExperimentEngine:
             term_w = _extract_terminal_oos_weights(portfolio)
 
             try:
-                live_model = copy.deepcopy(best_model)
+                live_model = clone(best_model)
                 if has_friction:
                     if user_previous_weights is not None:
                         set_previous_weights_chain(live_model, user_previous_weights)
                     elif term_w is not None:
                         set_previous_weights_chain(live_model, term_w)
 
-                if len(post_burn_in_returns) > 0:
-                    live_model.partial_fit(post_burn_in_returns)
+                live_model.partial_fit(returns)
                 live_w = _extract_weights_dict(live_model, returns.columns)
                 if live_w is not None:
                     run_latest_weights[name] = live_w
