@@ -4,7 +4,7 @@ from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as _metadata_version
 
 from flowportfolio.core.constraints import ConstraintBuilder
-from flowportfolio.core.experiment import PortfolioExperimentEngine
+from flowportfolio.core.experiment import ExperimentResult, PortfolioExperimentEngine
 from flowportfolio.core.protocols import UniverseProtocol
 from flowportfolio.core.reporting import Reporter
 from flowportfolio.core.universe import DataFetchError, Universe
@@ -21,6 +21,7 @@ except PackageNotFoundError:  # pragma: no cover
 __all__ = [
     "ConstraintBuilder",
     "DataFetchError",
+    "ExperimentResult",
     "PersistenceManager",
     "PortfolioDeltaEngine",
     "PortfolioExperimentEngine",

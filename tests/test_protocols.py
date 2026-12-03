@@ -161,3 +161,20 @@ def test_is_universe_protocol_real_unfetched_universe_and_magic_mock() -> None:
     mock_u.returns = MagicMock()
     # periods_per_year is intentionally NOT assigned on mock_u (mirrors test_priors.py / test_delta.py)
     assert is_universe_protocol(mock_u) is True
+
+
+def test_is_universe_protocol_rejects_private_returns_only() -> None:
+    """Verify is_universe_protocol rejects objects exposing only private _returns without public returns."""
+    from flowportfolio.core.protocols import is_universe_protocol
+    from flowportfolio.core.universe import Universe
+
+    class PrivateReturnsOnly:
+        def __init__(self) -> None:
+            self.tickers = ["A"]
+            self.metadata = {"A": "core"}
+            self.fees = {"A": 0.001}
+            self.periods_per_year = 252
+            self._returns = pd.DataFrame()
+
+    assert is_universe_protocol(PrivateReturnsOnly()) is False
+    assert is_universe_protocol(Universe(["SPY"], {"SPY": "core"}, {"SPY": 0.0003})) is True

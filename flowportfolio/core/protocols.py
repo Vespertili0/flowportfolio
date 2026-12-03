@@ -69,7 +69,6 @@ def is_universe_protocol(obj: object) -> bool:
     has_returns = (
         hasattr(type(obj), "returns")
         or "returns" in getattr(obj, "__dict__", {})
-        or hasattr(obj, "_returns")
     )
     has_ppy = (
         hasattr(type(obj), "periods_per_year")

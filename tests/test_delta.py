@@ -944,3 +944,35 @@ def test_rebalance_delta_allow_asset_subsets_supports_direct_preselection_pipeli
     )
     assert np.isfinite(res["rebalance"]["sharpe"])
     assert res["rebalance"]["entry_drag"] > 0.0
+
+
+def test_calculate_rebalance_delta_accepts_experiment_result() -> None:
+    """calculate_rebalance_delta must unwrap ExperimentResult identically to Population."""
+    from skfolio import MultiPeriodPortfolio, Portfolio
+
+    from flowportfolio.core.experiment import ExperimentResult
+
+    rng = np.random.default_rng(123)
+    dates = pd.bdate_range("2023-01-02", periods=60)
+    rets = pd.DataFrame(
+        rng.normal(0.0005, 0.01, (60, 2)),
+        index=dates,
+        columns=["A", "B"],
+    )
+    u = Universe(["A", "B"], {"A": "core", "B": "sat"}, {"A": 0.001, "B": 0.002})
+    u._returns = rets
+
+    p1 = Portfolio(X=rets.iloc[:30], weights=np.array([0.6, 0.4]))
+    p2 = Portfolio(X=rets.iloc[30:], weights=np.array([0.5, 0.5]))
+    mpp = MultiPeriodPortfolio(portfolios=[p1, p2], tag="StratA")
+    pop = Population([mpp])
+    result = ExperimentResult(population=pop, live_weights={"StratA": {"A": 0.5, "B": 0.5}})
+
+    eng = PortfolioDeltaEngine(
+        u,
+        current_weights={"A": 0.5, "B": 0.5},
+        target_weights={"A": 0.5, "B": 0.5},
+    )
+    res_pop = eng.calculate_rebalance_delta(pop, strategy_tag="StratA", brokerage_bps=10.0)
+    res_exp = eng.calculate_rebalance_delta(result, strategy_tag="StratA", brokerage_bps=10.0)
+    assert res_exp == res_pop

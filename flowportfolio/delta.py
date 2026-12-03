@@ -22,6 +22,7 @@ import pandas as pd
 from skfolio import Population
 from skfolio.portfolio import Portfolio
 
+from flowportfolio.core.experiment import ExperimentResult
 from flowportfolio.core.protocols import UniverseProtocol, is_universe_protocol
 from flowportfolio.core.validation import validate_weight
 
@@ -750,7 +751,7 @@ class PortfolioDeltaEngine:
 
     def calculate_rebalance_delta(
         self,
-        population: Population | None = None,
+        population: Population | ExperimentResult | None = None,
         strategy_tag: str | None = None,
         *,
         brokerage_bps: float = 0.0,
@@ -776,10 +777,11 @@ class PortfolioDeltaEngine:
 
         Parameters
         ----------
-        population : Population or None, optional
-            The out-of-sample population object containing benchmarked strategy
-            portfolios. If provided, its realized OOS returns and observation
-            window are used.
+        population : Population, ExperimentResult, or None, optional
+            The out-of-sample population object (or
+            [`ExperimentResult`][flowportfolio.core.experiment.ExperimentResult])
+            containing benchmarked strategy portfolios. If provided, its
+            realized OOS returns and observation window are used.
         strategy_tag : str or None, optional
             Tag of the portfolio(s) within ``population`` to evaluate. If
             ``None``, the first portfolio in the population is used.
@@ -814,7 +816,8 @@ class PortfolioDeltaEngine:
         Raises
         ------
         TypeError
-            If ``population`` is not None and not a ``skfolio.Population`` instance.
+            If ``population`` is not None and not a ``skfolio.Population`` or
+            ``ExperimentResult`` instance.
         ValueError
             If ``population`` is provided but empty, if ``strategy_tag`` matches
             no portfolio in ``population``, if OOS dates do not align strictly
@@ -823,8 +826,12 @@ class PortfolioDeltaEngine:
             ``universe.returns`` has not been populated.
         """
         if population is not None:
+            if isinstance(population, ExperimentResult):
+                population = population.population
             if not isinstance(population, Population):
-                raise TypeError("population must be a skfolio.Population instance.")
+                raise TypeError(
+                    "population must be a skfolio.Population or ExperimentResult instance."
+                )
             if len(population) == 0:
                 raise ValueError("population must not be empty.")
 
