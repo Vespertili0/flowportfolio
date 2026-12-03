@@ -124,10 +124,9 @@ class YFinanceProvider:
 
                 # Validate the price slice only, so missing Volume/Open/High/Low data
                 # (e.g. for indices) does not abort an otherwise valid download.
-                if (
-                    isinstance(candidate.columns, pd.MultiIndex)
-                    and "Close" in candidate.columns.get_level_values(0)
-                ):
+                if isinstance(
+                    candidate.columns, pd.MultiIndex
+                ) and "Close" in candidate.columns.get_level_values(0):
                     target_slice = candidate["Close"]
                 elif "Close" in candidate.columns:
                     target_slice = candidate[["Close"]]

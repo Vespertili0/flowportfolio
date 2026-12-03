@@ -177,4 +177,7 @@ def test_is_universe_protocol_rejects_private_returns_only() -> None:
             self._returns = pd.DataFrame()
 
     assert is_universe_protocol(PrivateReturnsOnly()) is False
-    assert is_universe_protocol(Universe(["SPY"], {"SPY": "core"}, {"SPY": 0.0003})) is True
+    assert (
+        is_universe_protocol(Universe(["SPY"], {"SPY": "core"}, {"SPY": 0.0003}))
+        is True
+    )

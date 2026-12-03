@@ -966,13 +966,19 @@ def test_calculate_rebalance_delta_accepts_experiment_result() -> None:
     p2 = Portfolio(X=rets.iloc[30:], weights=np.array([0.5, 0.5]))
     mpp = MultiPeriodPortfolio(portfolios=[p1, p2], tag="StratA")
     pop = Population([mpp])
-    result = ExperimentResult(population=pop, live_weights={"StratA": {"A": 0.5, "B": 0.5}})
+    result = ExperimentResult(
+        population=pop, live_weights={"StratA": {"A": 0.5, "B": 0.5}}
+    )
 
     eng = PortfolioDeltaEngine(
         u,
         current_weights={"A": 0.5, "B": 0.5},
         target_weights={"A": 0.5, "B": 0.5},
     )
-    res_pop = eng.calculate_rebalance_delta(pop, strategy_tag="StratA", brokerage_bps=10.0)
-    res_exp = eng.calculate_rebalance_delta(result, strategy_tag="StratA", brokerage_bps=10.0)
+    res_pop = eng.calculate_rebalance_delta(
+        pop, strategy_tag="StratA", brokerage_bps=10.0
+    )
+    res_exp = eng.calculate_rebalance_delta(
+        result, strategy_tag="StratA", brokerage_bps=10.0
+    )
     assert res_exp == res_pop
